@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  
+
+  <script>
+    //student report
+
+    let student = {
+      name: "henry",
+      age: 22,
+      grade: "A",
+      subjects: ["english","french","science","social","history","geography"],
+    }
+    console.log(student.name);
+    console.log(student.subjects);
+
+    //online store product
+    const products = {
+      name: "iphone 16 pro max",
+      price: 109.99,
+      stock: 40,
+      category: "electronics"
+    } 
+
+    function purchaseProduct(quantityPurchased){
+      if(products.stock >= quantityPurchased){
+        products.stock = products.stock - quantityPurchased;
+        console.log(`purchase successful! ${quantityPurchased} items sold`);
+        console.log(`new stock level: ${products.stock}`);
+      } else {
+        console.log(`sorry! only ${products.stock} items left in stock. cannot complete purchase.`);
+      }
+
+    }
+    console.log("starting stock:",products.stock);
+    purchaseProduct(30);
+    purchaseProduct(5);
+
+    //car rental system
+    const cars = [
+      {brand: "nissan", model: "sentra", year: 2023, available: true},
+      {brand: "bugatti", model: "chiron", year: 2020, available: true},
+      {brand: "toyota", model: "corolla", year: 2010, available: true},
+      {brand: "ford", model: "mustang", year: 2016, available: true},
+    ];
+
+    function rentCarByModel(carArray,carBrand,carModel){
+      for (let i = 0; i < carArray.length; i++){
+        let car = carArray[i];
+        if (car.model === carModel && car.brand === carBrand){
+          if (car.available){
+            car.available = false;
+            console.log(`success! you have rented ${car.brand} ${car.model}.`);
+            return;
+          } else {
+            console.log(`sorry, the ${carBrand} ${carModel} is already rented out`);
+            return;
+          }
+        }
+      }
+      console.log(`sorry we couldn't find ${carBrand} ${carModel} in our fleet`);
+    }
+    rentCarByModel(cars, "ford", "mustang");
+    rentCarByModel(cars, "ford", "mustang");
+    rentCarByModel(cars, "honda", "civic");
+
+  </script>
+</body>
+</html>
